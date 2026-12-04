@@ -1,0 +1,17 @@
+#!/bin/sh
+# open-items: his open items, for his agents (cli.js). Finds node even from a bare PATH.
+here=$(dirname "$(realpath "$0")")
+node=$(command -v node 2>/dev/null)
+if [ -z "$node" ]; then
+  for n in "$HOME"/.nvm/versions/node/*/bin/node /opt/homebrew/bin/node /usr/local/bin/node; do
+    [ -x "$n" ] && node=$n
+  done
+fi
+if [ -z "$node" ]; then
+  case " $* " in
+    *" --json "*) echo '{"ok":false,"error":{"code":"not_available","reason":"APP","message":"node is not installed","hint":"Install Node.js 18 or later.","retriable":false}}' ;;
+    *) echo 'open-items: node is not installed.' >&2; echo '  next: Install Node.js 18 or later.' >&2 ;;
+  esac
+  exit 7
+fi
+exec "$node" "$here/cli.js" "$@"

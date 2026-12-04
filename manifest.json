@@ -1,0 +1,9 @@
+{
+  "id": "open-items",
+  "name": "Open Operations",
+  "version": "0.6.0",
+  "minAppVersion": "1.7.2",
+  "description": "His open items as a dashboard: what's on him, what's high, overdue, waiting and owed, his focus groups first, every item one click away.",
+  "author": "Dominik Bach",
+  "isDesktopOnly": true
+}
